@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Suara Cewek SpeechSynthesis</title>
+  </head>
+  <body>
+    <h2>Pilih Suara Cewek untuk Narasi</h2>
+    <select id="voiceSelect"></select>
+    <button onclick="speak()">Coba Suara</button>
+
+    <script>
+      const voiceSelect = document.getElementById("voiceSelect");
+
+      function loadVoices() {
+        const voices = speechSynthesis.getVoices();
+        voiceSelect.innerHTML = "";
+        voices
+          .filter(
+            (v) =>
+              v.name.toLowerCase().includes("female") ||
+              v.name.toLowerCase().includes("woman") ||
+              v.name.toLowerCase().includes("id") ||
+              v.lang.includes("id")
+          )
+          .forEach((voice, i) => {
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = `${voice.name} (${voice.lang})`;
+            voiceSelect.appendChild(option);
+          });
+      }
+
+      function speak() {
+        const voices = speechSynthesis.getVoices();
+        const voice = voices[voiceSelect.value];
+        const utter = new SpeechSynthesisUtterance(
+          "Halo adik-adik, hari ini kita akan belajar mengenal bangun ruang dengan cara yang menyenangkan!"
+        );
+        utter.voice = voice;
+        utter.pitch = 1.2; // nada agak tinggi
+        utter.rate = 0.95; // kecepatan bicara
+        speechSynthesis.speak(utter);
+      }
+
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    </script>
+  </body>
+</html>
